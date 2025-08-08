@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Профиль</title>
+</head>
+<body>
+      <header class = "top-header">
+        <p>BeSafe</p>
+    </header>
+    <!-- Bottom Navigation Bar -->
+    <nav class="bottom-nav">
+      <a href="main.html" class="nav-item" aria-label="Главная">
+        <svg viewBox="0 0 24 24" fill="none" width="28" height="28"><path d="M3 10.5L12 4l9 6.5V20a1 1 0 0 1-1 1h-4.5a.5.5 0 0 1-.5-.5V16a2 2 0 0 0-2-2h-1a2 2 0 0 0-2 2v4.5a.5.5 0 0 1-.5.5H4a1 1 0 0 1-1-1V10.5z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </a>
+      <a href="crimemap.html" class="nav-item" aria-label="Карта">
+        <svg viewBox="0 0 24 24" fill="none" width="28" height="28"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5A2.5 2.5 0 1 1 12 6a2.5 2.5 0 0 1 0 5.5z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </a>
+      <a href="webcrimes.html" class="nav-item" aria-label="Жалобы в сети">
+        <svg viewBox="0 0 24 24" fill="none" width="28" height="28"><rect x="3" y="3" width="18" height="18" rx="4" stroke="currentColor" stroke-width="2"/><path d="M12 8v4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="12" cy="16" r="1" fill="currentColor"/></svg>
+      </a>
+      <a href="profile.html" class="nav-item active" aria-label="Профиль">
+        <svg viewBox="0 0 24 24" fill="none" width="28" height="28"><circle cx="12" cy="8" r="4" stroke="currentColor" stroke-width="2"/><path d="M4 20c0-2.21 3.58-4 8-4s8 1.79 8 4" stroke="currentColor" stroke-width="2"/></svg>
+      </a>
+    </nav>
+
+    <style>
+      body{
+        background-color: #292929;
+      }
+      
+           .top-header{
+        position:fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        background-color:#18191c;
+        text-align: center;
+        padding: 0px 0;
+        border-bottom: 1px solid #555;
+        z-index: 1001;
+        border-bottom-left-radius: 20px;
+        border-bottom-right-radius: 20px;
+      }
+      .top-header p{
+        color: white;
+        font-family: 'Outfit',sans-serif;
+        font-size: 2em;
+        text-align: center;
+        margin-top: 5px;
+        margin-bottom: 5px;
+      }
+
+      .bottom-nav {
+        position: fixed;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        height: 64px;
+        background: #18191c;
+        display: flex;
+        justify-content: space-around;
+        align-items: center;
+        box-shadow: 0 -2px 16px rgba(0,0,0,0.5);
+        z-index: 10000;
+        border-top-left-radius: 20px;
+        border-top-right-radius: 20px;
+      }
+      .nav-item {
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        color: #bbb;
+        text-decoration: none;
+        font-size: 12px;
+        height: 100%;
+        transition: color 0.2s;
+      }
+      .nav-item svg {
+        display: block;
+        margin-bottom: 2px;
+        color: #bbb;
+        transition: color 0.2s;
+      }
+      .nav-item.active,
+      .nav-item:active,
+      .nav-item:focus {
+        color: #fff;
+      }
+      .nav-item.active svg {
+        color: #fff;
+      }
+      @media (max-width: 768px) {
+        .bottom-nav {
+          height: 64px;
+          border-radius: 20px 20px 0 0;
+        }
+        body {
+          padding-bottom: 64px;
+        }
+      }
+      @media (min-width: 769px) {
+        .bottom-nav {
+          max-width: 420px;
+          left: 50%;
+          transform: translateX(-50%);
+          border-radius: 20px 20px 0 0;
+        }
+      }
+    </style>
+
+    <script>
+      const translations = {
+    'ru': {
+        'crime_type': 'Тип преступления',
+        'theft': 'Кража',
+        'violence': 'Насилие',
+        'fraud': 'Мошенничество',
+        'robbery': 'Грабеж',
+        'assault': 'Разбой',
+        'vehicle_theft': 'Угон транспортного средства',
+        'vandalism': 'Вандализм',
+        'drug_trafficking': 'Наркоторговля',
+        'hooliganism': 'Хулиганство',
+        'accident': 'ДТП',
+        'report_crime': 'Сообщить о преступлении',
+        'language': 'Язык',
+        'add_marker': 'Добавить метку'
+    },
+    'en': {
+        'crime_type': 'Crime Type',
+        'theft': 'Theft',
+        'violence': 'Violence',
+        'fraud': 'Fraud',
+        'robbery': 'Robbery',
+        'assault': 'Assault',
+        'vehicle_theft': 'Vehicle Theft',
+        'vandalism': 'Vandalism',
+        'drug_trafficking': 'Drug Trafficking',
+        'hooliganism': 'Hooliganism',
+        'accident': 'Accident',
+        'report_crime': 'Report a Crime',
+        'language': 'Language',
+        'add_marker': 'Add Marker'
+    },
+    'ky': {
+        'crime_type': 'Кылмыш түрү',
+        'theft': 'Уурдоо',
+        'violence': 'Зомбулук',
+        'fraud': 'Алдамчылык',
+        'robbery': 'Талап тоноо',
+        'assault': 'Кол салуу',
+        'vehicle_theft': 'Унаа уурдоо',
+        'vandalism': 'Вандализм',
+        'drug_trafficking': 'Баңги сатуу',
+        'hooliganism': 'Бейбаштык',
+        'accident': 'ЖКК',
+        'report_crime': 'Кылмыш жөнүндө билдирүү',
+        'language': 'Тил',
+        'add_marker': 'Белги кошуу'
+    }
+};
+    </script>
+</body>
+</html>
+
+
+
+
