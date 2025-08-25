@@ -5,6 +5,10 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>BeSafe - Карта преступлений</title>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.7.1/leaflet.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@100..900&family=Roboto:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet" />
 
   <!-- Firebase SDK -->
   <script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-app.js"></script>
@@ -16,24 +20,51 @@
         margin: 0;
         padding: 0;
         box-sizing: border-box;
-        font-family: 'Arial', sans-serif;
+        font-family: 'Outfit', sans-serif;
     }
 
+
     .mobile-header {
-    display: none; /* Скрываем мобильную шапку на компьютере */
+    display: none; /* Скрываем мобильную шапку на компьюте */
 }
     body {
         display: flex;
         height: 100vh;
         overflow: hidden;
+        background-color: #29292900;
+        color: #fff;
+    }
+    /* Top header like on main page */
+    .top-header{
+      position:fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      background-color:#18191c;
+      text-align: center;
+      padding: 0 0;
+      border-bottom: 1px solid #555;
+      z-index: 1002;
+      border-bottom-left-radius: 20px;
+      border-bottom-right-radius: 20px;
+    }
+    .top-header p{
+      color: white;
+      font-family: 'Outfit',sans-serif;
+      font-size: 2em;
+      text-align: center;
+      margin-top: 5px;
+      margin-bottom: 5px;
     }
     .sidebar {
         width: 300px;
-        background-color: #333333;
+        background-color: #18191c;
         color: white;
-        padding: 20px;
+        padding: 30px;
+        padding-top: 40px;
         display: flex;
         flex-direction: column;
+        border-right: 1px solid #555;
     }
     .logo {
         font-size: 28px;
@@ -52,13 +83,14 @@
     }
     select,
     input[type="date"],
-    input[type="text"] {
+    input[type="text"],
+    .modal-form textarea {
         width: 100%;
         padding: 8px;
-        border: 1px solid #ddd;
-        border-radius: 4px;
-        background-color: white;
-        color: black;
+        border: 1px solid #444;
+        border-radius: 8px;
+        background-color: #232428;
+        color: #eee;
     }
     .source-options {
         display: flex;
@@ -75,18 +107,19 @@
         height: 16px;
     }
     .button {
-        background-color: #B44C4C;
+        background-color: rgb(255, 72, 72);
         color: white;
         padding: 12px;
         border: none;
-        border-radius: 4px;
+        border-radius: 8px;
         cursor: pointer;
         font-size: 16px;
         margin-top: 10px;
         transition: background-color 0.3s, transform 0.2s;
+        -webkit-tap-highlight-color: transparent;
     }
     .button:hover {
-        background-color: #983f3f;
+        background-color: rgb(202, 56, 56);
         transform: scale(1.05);
     }
     a {
@@ -110,57 +143,101 @@
         flex-grow: 1;
         position: relative;
         height: 100vh;
+        margin-top: 0; /* Remove the top margin */
     }
+
     #map {
         width: 100%;
-        height: 100%;
+        height: 100vh; /* Change to 100vh instead of 200% */
     }
     /* Обновлённые стили для верхних контролов */
     .top-controls {
         position: absolute;
-        top: 10px;
+        top: 10px; /* Adjust from 80px to 15px */
         right: 10px;
         z-index: 1000;
         display: flex;
         gap: 10px;
         align-items: center;
     }
-    .language-selector {
-        background: white;
-        border-radius: 4px;
-        box-shadow: 0 1px 5px rgba(0,0,0,0.15);
-        padding: 3px;
-        margin-top: 10px;
-    }
-    .language-selector select {
-        padding: 5px 10px;
-        border: none;
-        background: white;
-        cursor: pointer;
-    }
+/* Стили для селектора языка */
+.language-selector {
+    background: rgba(24, 25, 28, 0.9) !important;
+    border-radius: 8px !important;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.2) !important;
+    padding: 0 !important;
+    margin-top: 10px !important;
+}
+
+.language-selector select {
+    padding: 8px 12px !important;
+    border: none !important;
+    background: transparent !important;
+    color: white !important;
+    cursor: pointer !important;
+    font-size: 14px !important;
+    font-family: 'Outfit', sans-serif !important;
+    appearance: none !important;
+    -webkit-appearance: none !important;
+    -moz-appearance: none !important;
+    width: auto !important;
+    min-width: 100px !important;
+}
+
+/* Стили для опций в выпадающем списке */
+.language-selector select option {
+    background-color: #18191c !important;
+    color: white !important;
+    padding: 8px !important;
+}
+
+/* Добавляем стрелочку для селекта */
+.language-selector {
+    position: relative;
+}
+
+.language-selector::after {
+    content: '▼';
+    color: white;
+    position: absolute;
+    right: 10px;
+    top: 50%;
+    transform: translateY(-50%);
+    pointer-events: none;
+    font-size: 12px;
+}
     .auth-buttons {
         display: flex;
         gap: 10px;
+        -webkit-tap-highlight-color: transparent;
     }
     .auth-buttons .button {
         padding: 8px 12px;
         font-size: 14px;
+        -webkit-tap-highlight-color: transparent;
     }
+
+.material-symbols-outlined {
+    color: white !important;
+    font-size: 24px !important;
+}
     .geolocation-button {
-        position: absolute;
-        bottom: 25px;
-        right: 10px;
-        z-index: 1000;
-        background: white;
-        border: 2px solid rgba(0, 0, 0, 0.2);
-        border-radius: 4px;
-        width: 34px;
-        height: 34px;
-        cursor: pointer;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        box-shadow: 0 1px 5px rgba(0, 0, 0, 0.15);
+    width: 45px !important;
+    height: 45px !important;
+    background: rgba(24, 25, 28, 0.9) !important;
+    border: none !important;
+    border-radius: 50% !important;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.2) !important;
+    transition: all 0.3s ease !important;
+    position: fixed !important;
+    bottom: 120px !important;
+    right: 15px !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    cursor: pointer !important;
+    z-index: 1000 !important;
+    -webkit-tap-highlight-color: transparent;
     }
     .geolocation-button:hover {
         background: #f4f4f4;
@@ -168,7 +245,8 @@
     .geolocation-button svg {
         width: 20px;
         height: 20px;
-        fill: #666;
+        color: white;  
+      
     }
     @keyframes pulse {
         0% {
@@ -238,8 +316,10 @@
         width: 100%;
         margin-bottom: 15px;
         padding: 8px;
-        border: 1px solid #ddd;
-        border-radius: 4px;
+        border: 1px solid #444;
+        border-radius: 8px;
+        background: #f8f8f8;
+        color: #111;
     }
     .modal-form textarea {
         height: 100px;
@@ -270,8 +350,9 @@
         body {
             flex-direction: column;
         }
-        .map-container {
-            height: 60vh;
+    .map-container {
+            height: 100vh;
+            margin-top: 0; /* Remove top margin on mobile */
         }
         .modal {
             width: 90%;
@@ -317,41 +398,35 @@
     height: 100vh;
     transition: left 0.3s ease;
     z-index: 1001;
-    padding-top: 50px;
+    padding-top: 40px;
   }
   
   .sidebar.active {
     left: 0;
+    padding-top: 40px;
   }
 
   .mobile-header {
     display: flex;
     align-items: center;
     padding: 12px;
-    background: #333;
+    background: #18191c;
     color: white;
     position: fixed;
     top: 0;
     width: 100%;
-    z-index: 1002; /* Увеличен z-index, чтобы кнопка была поверх сайдбара */
+    z-index: 1003; /* поверх сайдбара */
+    border-bottom: 1px solid #555;
   }
 
-  .hamburger {
-    background: none;
-    border: none;
-    color: white;
-    font-size: 24px;
-    margin-right: 15px;
-    cursor: pointer;
-  }
-
+ 
   .mobile-title {
     font-size: 20px;
   }
 
   .map-container {
     height: 100vh;
-    margin-top: 50px;
+    margin-top: 0; /* Remove top margin on mobile */
   }
 }
 
@@ -376,6 +451,7 @@
   .sidebar .about-link {
     margin-top: 15px; /* Добавляем отступы между элементами */
     margin-bottom: 15px;
+    -webkit-tap-highlight-color: transparent;
   }
 
   .sidebar .button:first-of-type {
@@ -397,42 +473,103 @@
     padding: 8px;
   }
 }
+/* Стили для кнопок зума */
 
+
+.leaflet-control-zoom-in,
+.leaflet-control-zoom-out {
+width: 45px !important;
+    height: 45px !important;
+    line-height: 40px !important;
+    color: white !important;
+    background: rgba(30, 30, 40, 0.35) !important;
+    border: none !important;
+    border-radius: 50% !important;
+    box-shadow: 0 4px 24px 0 rgba(0,0,0,0.15) !important;
+    backdrop-filter: blur(8px) saturate(180%) !important;
+    -webkit-backdrop-filter: blur(8px) saturate(180%) !important;
+    border: 1px solid rgba(255,255,255,0.18) !important;
+    background-image: linear-gradient(135deg, rgba(255,255,255,0.10) 0%, rgba(30,30,40,0.25) 100%) !important;
+    transition: all 0.3s ease !important;
+    margin-bottom: 10px !important;
+    -webkit-tap-highlight-color: transparent;
+}
+
+.leaflet-control-zoom-in:hover,
+.leaflet-control-zoom-out:hover {
+  background: rgba(30, 30, 40, 0.55);
+  box-shadow: 0 6px 32px 0 rgba(0,0,0,0.22);
+  transform: scale(1.08);
+}
+
+/* Убираем рамку при фокусе */
+.leaflet-control-zoom-in:focus,
+.leaflet-control-zoom-out:focus {
+    outline: none !important;
+}
+
+/* Убираем границу между кнопками */
+.leaflet-bar a {
+    border-bottom: none !important;
+}
 
 @media (max-width: 768px) {
   .leaflet-control-zoom {
+    border: none !important;
+    box-shadow: none !important;
+    margin: 15px !important;
     position: fixed !important;
-    bottom: 70px;
-    margin-bottom:320px;
-    right: 10px;
-    transition: none !important;
+    bottom: 400px !important;
+    right: 15px !important;
+    margin: 0 !important;
   }
-}
-
-
-@media (max-width: 768px) {
+  
   .geolocation-button {
-    bottom: 90px; /* Было 25px */
-    position: fixed !important ;
+    position: fixed !important;
+    bottom: 100px !important;
+    right: 15px !important;
+    -webkit-tap-highlight-color: transparent;
   }
 }
 
-@media (max-width: 768px) {
-  .mobile-language label {
-    font-size: 14px;
-    margin-bottom: 5px;
-  }
-  
-  .mobile-language select {
-    padding: 6px 8px !important;
-    font-size: 14px;
-    height: 36px;
-  }
-  
-  .language-selector {
-    width: 50%;
-    margin-top: 10px;
-  }
+.geolocation-button {
+  background: rgba(24, 25, 28, 0.9) !important;
+  border: none !important;
+  width: 40px !important;
+  height: 40px !important;
+  border-radius: 50% !important;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.2) !important;
+  transition: all 0.3s ease !important;
+}
+
+.geolocation-button:hover {
+  background: rgba(24, 25, 28, 1) !important;
+  transform: scale(1.1);
+}
+
+.geolocation-button svg {
+  width: 20px;
+  height: 20px;
+  fill: white !important;
+}
+
+/* Обновленный стиль для мобильной шапки */
+.mobile-header {
+  display: flex;
+  align-items: center;
+  padding: 15px;
+  background: transparent;
+  position: fixed;
+  top: 0;
+  width: auto;
+  z-index: 1003;
+  border: none;
+}
+
+
+
+.mobile-title {
+  display: none;
 }
 
 /* Скрыть мобильный селектор на десктопе */
@@ -440,6 +577,7 @@
   .mobile-language {
     display: none !important;
   }
+  .top-header { display: block; }
 }
 
 /* Скрыть десктопный селектор на мобилках */
@@ -451,6 +589,7 @@
   .mobile-language {
     display: block !important; 
   }
+  .top-header { display: none; }
 }
 
 /* Изменения для мобильных устройств */
@@ -461,7 +600,7 @@
     flex-direction: row;
     justify-content: space-between;
     align-items: center;
-    top: 60px; /* изменено с 10px на 60px */
+    top: 5px; /* под мобильным заголовком */
     right: 10px;
   }
   /* Гарантировать отображение переключателя языков в верхних контролах */
@@ -477,6 +616,7 @@
   .top-controls .language-selector select {
     transform-origin: center;
     transition: none;
+    -webkit-tap-highlight-color: transparent;
   }
 }
 
@@ -511,6 +651,7 @@
 .button {
     transition: background-color 0.3s, transform 0.2s;
     cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
 }
 .button:hover {
     transform: scale(1.05);
@@ -543,6 +684,75 @@ a:hover {
 .mobile-header, .hamburger {
     transition: background-color 0.3s, transform 0.3s;
 }
+
+/* Floating Add Marker FAB like on main page */
+.add-marker-container{
+  position: fixed;
+  text-align: right;
+  bottom: 90px;
+  right:24px;
+  z-index: 11000;
+  display: flex;
+  align-items: flex-end;
+  flex-direction:column-reverse;
+}
+
+.add-marker-button{
+  background-color: rgb(255, 72, 72);
+  color: white;
+  border: none;
+  border-radius: 16px;
+  cursor: pointer;
+  width: 70px;
+  height: 70px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.2s;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.extra-buttons{
+  display: flex;
+  margin-bottom: 10px;
+  flex-direction: column;
+  gap: 20px;
+  opacity: 0;
+  margin-right: 0px;
+  pointer-events: none;
+  transition: opacity 0.2s;
+  margin-bottom: 20px;
+}
+
+.add-marker-container.active .extra-buttons{
+  opacity: 1;
+  pointer-events: auto;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.add-map, .add-complain {
+  background-color: rgb(255, 72, 72);
+  color: white;
+  border: none;
+  border-radius: 16px;
+  cursor: pointer;
+  width: 200px;
+  height: 56px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.2s;
+  font-size: 15px;
+}
+
+.add-map:hover, .add-complain:hover { background: rgb(202, 56, 56); }
+.add-marker-container.active .add-marker-button { transition: border-radius 0.5s linear; border-radius: 100%; }
+.plus-vert, .plus-horiz { transition: transform 0.2s; transform-origin: 12px 12px; }
+.add-marker-container.active .plus-vert { transform: rotate(45deg); }
+.add-marker-container.active .plus-horiz { transform: rotate(45deg); }
+.add-marker-container .add-marker-button { transition: border-radius 0.5s linear; border-radius: 16px; }
+.markericon{ margin-right: 7px; }
+.commenticon{ margin-right: 7px; }
 
 /* Bottom Navigation Bar */
 .bottom-nav {
@@ -603,11 +813,49 @@ a:hover {
     border-radius: 20px 20px 0 0;
   }
 }
+
+/* Скрываем гамбургер на десктопах */
+@media (min-width: 769px) {
+  .mobile-header {
+    display: none !important;
+  }
+  .hamburger {
+    display: none !important;
+  }
+}
+
+
+.hamburger {
+  background: rgba(30, 30, 40, 0.35);
+  border: none;
+  color: white;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 22px;
+  cursor: pointer;
+  transition: all 0.3s;
+  box-shadow: 0 4px 24px 0 rgba(0,0,0,0.15);
+  backdrop-filter: blur(8px) saturate(180%);
+  -webkit-backdrop-filter: blur(8px) saturate(180%);
+  border: 1px solid rgba(255,255,255,0.18);
+  /* Добавим легкий градиент для глубины */
+  background-image: linear-gradient(135deg, rgba(255,255,255,0.10) 0%, rgba(30,30,40,0.25) 100%);
+}
+
+.hamburger:hover {
+  background: rgba(30, 30, 40, 0.55);
+  box-shadow: 0 6px 32px 0 rgba(0,0,0,0.22);
+  transform: scale(1.08);
+}
+
   </style>
 </head>
 <body>
     <div class="sidebar">
-        <a href="#" class="logo">BeSafe</a>
         <div class="form-group">
           <label data-lang="crimeType">Тип преступления</label>
           <select id="crimeTypeFilter">
@@ -683,14 +931,34 @@ a:hover {
           <button id="toggleHeatmap" class="button" style="margin-left:10px; padding: 8px 12px; font-size: 14px;">Тепловая карта</button>
         </div>
     
-        <button class="geolocation-button" onclick="getCurrentLocation()" title="Моё местоположение">
-          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
-            <path d="M12 8c-2.21 0-4 1.79-4 4s1.79 4 4 4 4-1.79 4-4-1.79-4-4-4zm8.94 3c-.46-4.17-3.77-7.48-7.94-7.94V1h-2v2.06C6.83 3.52 3.52 6.83 3.06 11H1v2h2.06c.46 4.17 3.77 7.48 7.94 7.94V23h2v-2.06c4.17-.46 7.48-3.77 7.94-7.94H23v-2h-2.06zM12 19c-3.87 0-7-3.13-7-7s3.13-7 7-7 7 3.13-7-7-7 3.13-7-7z"/>
-          </svg>
-        </button>
+<button class="geolocation-button" onclick="getCurrentLocation()" title="Моё местоположение">
+<span class="material-symbols-outlined">
+near_me
+</span>
+</button>
         <div id="map"></div>
       </div>
     
+      <!-- Floating Add Marker FAB -->
+      <!-- <div class="add-marker-container" id="addMarkerFabContainer">
+        <button class="add-marker-button" id="toggleExtraMap">
+          <svg viewBox="0 0 24 24" fill="none" width="24" height="24" stroke="currentColor" stroke-width="2">
+            <line x1="12" y1="5" x2="12" y2="19" stroke-linecap="round" class="plus-vert"/>
+            <line x1="5" y1="12" x2="19" y2="12" stroke-linecap="round" class="plus-horiz"/>
+          </svg>
+        </button>
+        <div class="extra-buttons" id="extraButtonsMap">
+          <button class="add-map" id="addMarkerFab">
+            <span class="material-symbols-outlined markericon">add_location_alt</span>
+            Добавить метку
+          </button>
+          <button class="add-complain" id="openAnalyticsFab">
+            <span class="material-symbols-outlined commenticon">bar_chart</span>
+            Аналитика
+          </button>
+        </div>
+      </div> -->
+
       <!-- Модальное окно добавления метки -->
       <div class="modal" id="addMarkerModal">
         <h3 data-lang="addMarker">Добавить метку</h3>
@@ -771,8 +1039,10 @@ a:hover {
       </div>
 
       <div class="mobile-header">
-        <button class="hamburger">☰</button>
-        <h1 class="mobile-title">BeSafe</h1>
+        <button class="hamburger">
+          <span class="material-symbols-outlined">menu
+</span>
+        </button>
       </div>
     
       <!-- Общий overlay для модальных окон -->
@@ -1634,22 +1904,43 @@ function useMyLocationForMarker() {
     initAuth();
     loadMarkers();
     document.getElementById('useMyLocation').addEventListener('click', useMyLocationForMarker);
+
+    // FAB interactions
+    const toggleFabBtn = document.getElementById('toggleExtraMap');
+    const addMarkerFabBtn = document.getElementById('addMarkerFab');
+    const openAnalyticsFabBtn = document.getElementById('openAnalyticsFab');
+    if (toggleFabBtn) {
+      toggleFabBtn.onclick = function() {
+        document.getElementById('addMarkerFabContainer').classList.toggle('active');
+      };
+    }
+    if (addMarkerFabBtn) {
+      addMarkerFabBtn.onclick = function() {
+        handleAddMarker();
+      };
+    }
+    if (openAnalyticsFabBtn) {
+      openAnalyticsFabBtn.onclick = function() {
+        showAnalyticsModal();
+      };
+    }
   };
 
-  document.querySelector('.hamburger').addEventListener('click', () => {
-    const sidebar = document.querySelector('.sidebar');
-    const hamburger = document.querySelector('.hamburger');
-    
-    sidebar.classList.toggle('active');
-    
-    if (sidebar.classList.contains('active')) {
-      hamburger.textContent = '✕';
-      document.getElementById('sidebarOverlay').style.display = 'block';
-    } else {
-      hamburger.textContent = '☰';
-      document.getElementById('sidebarOverlay').style.display = 'none';
-    }
-  });
+document.querySelector('.hamburger').addEventListener('click', () => {
+  const sidebar = document.querySelector('.sidebar');
+  const hamburger = document.querySelector('.hamburger');
+  const icon = hamburger.querySelector('.material-symbols-outlined');
+
+  sidebar.classList.toggle('active');
+
+  if (sidebar.classList.contains('active')) {
+    icon.textContent = 'close'; // Material icon "close"
+    document.getElementById('sidebarOverlay').style.display = 'block';
+  } else {
+    icon.textContent = 'menu'; // Material icon "menu"
+    document.getElementById('sidebarOverlay').style.display = 'none';
+  }
+});
 
   // New event listener for sidebar overlay click
   document.getElementById('sidebarOverlay').addEventListener('click', () => {

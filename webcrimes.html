@@ -4,11 +4,15 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Document</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" />
+<!-- Firebase SDKs -->
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-firestore-compat.js"></script>
+
 </head>
 <body>
-        <header class = "top-header">
-        <p>BeSafe</p>
-    </header>
+
     <!-- Bottom Navigation Bar -->
     <nav class="bottom-nav">
       <a href="main.html" class="nav-item" aria-label="Главная">
@@ -25,7 +29,51 @@
       </a>
     </nav>
 
+    <!-- Кнопка открытия формы -->
+<button id="addComplaintBtn" class="add-btn">
+<span class="material-symbols-outlined">
+chat_add_on
+</span>
+   </button>
+
+<!-- Модалка -->
+<div id="complaintModal" class="modal">
+  <div class="modal-content">
+    <h2>Новая жалоба</h2>
+    
+    <label for="target">На кого жалоба</label>
+    <input type="text" id="target" placeholder="Компания, сайт или человек" required>
+
+    <label for="category">Категория</label>
+    <select id="category" required>
+      <option value="fraud">Мошенничество</option>
+      <option value="abuse">Оскорбления</option>
+      <option value="scam">Обман</option>
+      <option value="other">Другое</option>
+    </select>
+
+    <label for="description">Описание</label>
+    <textarea id="description" rows="4" placeholder="Опишите ситуацию..." required></textarea>
+
+    <label>
+      <input type="checkbox" id="anonymous"> Опубликовать анонимно
+    </label>
+
+    <div class="modal-actions">
+      <button id="submitComplaint" class="submit-btn">Отправить</button>
+      <button id="closeModal" class="cancel-btn">Отмена</button>
+    </div>
+  </div>
+</div>
+
+
+
     <style>
+
+          button, .button, .nav-item, .hamburger, select, input, textarea, a {
+      -webkit-tap-highlight-color: transparent;
+      tap-highlight-color: transparent;
+    }
       body{
         background-color: #292929;
       }
@@ -111,6 +159,91 @@
           border-radius: 20px 20px 0 0;
         }
       }
+
+       .add-btn {
+    position: fixed;
+    bottom: 90px;
+    right: 20px;
+    background: rgb(255, 72, 72);
+    color: white;
+    font-size: 1.2em;
+    border: none;
+    border-radius: 50%;
+    width: 70px;
+    height: 70px;
+    cursor: pointer;
+    transition: 0.3s;
+  }
+
+
+  .modal {
+    display: none;
+    position: fixed;
+    z-index: 2000;
+    left: 0; top: 0;
+    width: 100%; height: 90%;
+    background: rgba(0,0,0,0.6);
+    align-items: center; justify-content: center;
+  }
+  .modal-content {
+    background: #18191c;
+    padding: 20px;
+    border-radius: 16px;
+    width: 90%;
+    max-width: 400px;
+    color: white;
+    font-family: 'Outfit', sans-serif;
+  }
+  .modal-content h2 {
+    margin-bottom: 15px;
+    text-align: center;
+  }
+  .modal-content input,
+  .modal-content select,
+  .modal-content textarea {
+    width: 95%;
+    padding: 10px;
+    margin: 8px 0;
+    border-radius: 15px;
+    border: 1px solid #555;
+    background: #2b2b2b;
+    color: white;
+  }
+  .modal-content textarea { resize: none; }
+
+  .modal-actions {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 20px;
+  }
+  .submit-btn {
+    background: rgb(255, 72, 72);
+    border: none;
+    padding: 10px 16px;
+    border-radius: 8px;
+    height: 45px;
+    cursor: pointer;
+    color: white;
+  }
+  .cancel-btn {
+    background: #444;
+    border: none;
+    padding: 10px 16px;
+    border-radius: 8px;
+    cursor: pointer;
+    color: white;
+  }
+    .material-symbols-outlined {
+    font-size: 30px !important; /* Увеличиваем размер иконки */
+    font-variation-settings:
+    'FILL' 0,
+    'wght' 600,
+    'GRAD' 0,
+    'opsz' 48;
+  }
+
+
+  
     </style>
 
 
@@ -167,7 +300,88 @@
 };
 
 
+  // Firebase Config
+  const firebaseConfig = {
+    apiKey: "AIzaSyDgKbBuRmMxVjdC-CM2W-MssfG_kQM1-qo",
+    authDomain: "besafe-7bf08.firebaseapp.com",
+    projectId: "besafe-7bf08",
+    storageBucket: "besafe-7bf08.appspot.com", // исправлено
+    messagingSenderId: "155959634151",
+    appId: "1:155959634151:web:ecfadb36b522b95da35a42"
+  };
 
+  // Initialize Firebase
+  firebase.initializeApp(firebaseConfig);
+  const auth = firebase.auth();
+  const db = firebase.firestore();
+
+ const modal = document.getElementById('complaintModal');
+  const openBtn = document.getElementById('addComplaintBtn');
+  const closeBtn = document.getElementById('closeModal');
+
+  openBtn.onclick = () => modal.style.display = 'flex';
+  closeBtn.onclick = () => modal.style.display = 'none';
+  window.onclick = (e) => { if (e.target == modal) modal.style.display = 'none'; }
+
+
+
+  const submitBtn = document.getElementById('submitComplaint');
+
+  submitBtn.addEventListener("click", async () => {
+    const target = document.getElementById("target").value;
+    const category = document.getElementById("category").value;
+    const description = document.getElementById("description").value;
+    const anonymous = document.getElementById("anonymous").checked;
+
+    if (!target || !category || !description) {
+      alert("Заполните все поля!");
+      return;
+    }
+
+    try {
+      await db.collection("complaints").add({
+        target,
+        category,
+        description,
+        anonymous,
+        createdAt: firebase.firestore.FieldValue.serverTimestamp()
+      });
+
+      modal.style.display = "none";
+      // Очистить поля формы
+      document.getElementById("target").value = "";
+      document.getElementById("category").value = "fraud";
+      document.getElementById("description").value = "";
+      document.getElementById("anonymous").checked = false;
+    } catch (e) {
+      console.error("Ошибка при добавлении жалобы: ", e);
+    }
+  });
+
+  // --- Отображение жалоб ---
+  const complaintsList = document.createElement("div");
+  complaintsList.id = "complaintsList";
+  complaintsList.style.color = "white";
+  complaintsList.style.margin = "20px";
+  document.body.appendChild(complaintsList);
+
+  db.collection("complaints")
+    .orderBy("createdAt", "desc")
+    .onSnapshot((snapshot) => {
+      complaintsList.innerHTML = "";
+      snapshot.forEach((doc) => {
+        const data = doc.data();
+        const div = document.createElement("div");
+        div.style.padding = "10px";
+        div.style.borderBottom = "1px solid #555";
+        div.innerHTML = `
+          <strong>${data.anonymous ? "Аноним" : data.target}</strong>  
+          <em>[${data.category}]</em>  
+          <p>${data.description}</p>
+        `;
+        complaintsList.appendChild(div);
+      });
+    });
 
 </script>
 </body>
